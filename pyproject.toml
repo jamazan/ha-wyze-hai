@@ -31,10 +31,17 @@ dev = [
     "aiousbwatcher==1.1.2",
     "habluetooth==7.1.2",
     "serialx==1.15.1",
+    # Pulled in by homeassistant.components.stream (camera platform imports).
+    "numpy",
+    "PyTurboJPEG",
     "pytest>=8.0.0,<10.0.0",
     "pytest-asyncio>=0.23.0,<2.0.0",
     "ruff>=0.12.1",
 ]
+
+# Use the jamazan fork release (has scale/vacuum services); matches manifest.json.
+[tool.uv.sources]
+wyzeapy = { url = "https://github.com/jamazan/wyzeapy-hai/releases/download/v0.8.1.post1/wyzeapy-0.8.1.post1-py3-none-any.whl" }
 
 [tool.ruff]
 target-version = "py313"

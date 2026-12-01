@@ -74,6 +74,8 @@ async def main():
                     "get_irrigations",
                     "get_air_purifiers",
                     "get_sensors",
+                    "get_vacuums",
+                    "get_scales",
                 ]
             },
             has_hms=future(False),
@@ -94,6 +96,8 @@ async def main():
                     "sensor_service",
                     "hms_service",
                     "switch_usage_service",
+                    "vacuum_service",
+                    "scale_service",
                 ]
             }
         )
