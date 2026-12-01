@@ -149,7 +149,10 @@ async def main():
         platform.config_entry = entry
         await platform.async_add_entities([entity])
         assert len(platform.entities) == 1
-        assert entity._async_get_webrtc_client_configuration().data_channel == "data"
+        # Wyze/Gwell drops offers with an m=application section, so the camera
+        # intentionally requests no data channel.
+        webrtc_config = entity._async_get_webrtc_client_configuration()
+        assert getattr(webrtc_config, "data_channel", None) is None
         entity.async_write_ha_state()
         assert hass.states.get(entity.entity_id) is not None
         await platform.async_reset()
